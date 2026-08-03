@@ -1,0 +1,159 @@
+{
+  "id": "ground-branch",
+  "name": "Ground Branch Dedicated Server",
+  "version": "1.2.0",
+  "author": "Shenniko",
+  "description": "WindowsGSH module for installing, configuring, and running a Ground Branch dedicated server.",
+  "url": "https://github.com/WindowsGSH/WindowsGSH.GroundBranch",
+  "homepage": "https://steamcommunity.com/sharedfiles/filedetails/?id=1449083065",
+  "repository": "https://github.com/WindowsGSH/WindowsGSH.GroundBranch",
+  "sourceUrl": "https://github.com/WindowsGSH/WindowsGSH.GroundBranch",
+  "color": "#1E8449",
+  "moduleApiVersion": "1.0",
+  "minimumWindowsGshVersion": "0.1.0",
+  "type": "csharp",
+  "entry": "WindowsGSH.Modules.GroundBranch.GroundBranchModule",
+  "steam": {
+    "appId": "476400",
+    "anonymous": true,
+    "validate": true
+  },
+  "entryPoints": {
+    "start": "GroundBranch\\Binaries\\Win64\\GroundBranchServer-Win64-Shipping.exe",
+    "processName": "GroundBranchServer-Win64-Shipping"
+  },
+  "runtime": {
+    "allowsEmbeddedConsole": false,
+    "consoleStrategy": "LogTailOnly",
+    "logDirectory": "GroundBranch\\Saved\\Logs",
+    "logPattern": "*.log",
+    "portIncrements": 1,
+    "queryProtocol": "process",
+    "defaultArguments": "{server.startMap}?MaxAI={server.maxAi} MultiHome={quote:network.ip} Port={network.port} QueryPort={network.queryPort} -LOCALLOGTIMES -log {server.additionalArguments}",
+    "stop": {
+      "strategy": "closeWindow",
+      "waitMilliseconds": 15000,
+      "killAfterTimeout": true
+    }
+  },
+  "capabilities": {
+    "directConnection": true
+  },
+  "configFields": [
+    {
+      "key": "server.name",
+      "label": "Server Name",
+      "type": "Text",
+      "defaultValue": "Ground Branch Dedicated Server",
+      "required": true,
+      "group": "Server"
+    },
+    {
+      "key": "server.motd",
+      "label": "Message of the Day",
+      "type": "Text",
+      "defaultValue": "Welcome to Ground Branch",
+      "group": "Server"
+    },
+    {
+      "key": "server.password",
+      "label": "Join Password",
+      "type": "Password",
+      "defaultValue": "",
+      "group": "Security"
+    },
+    {
+      "key": "server.maxPlayers",
+      "label": "Max Players",
+      "type": "Number",
+      "defaultValue": 16,
+      "minimum": 1,
+      "maximum": 16,
+      "group": "Server"
+    },
+    {
+      "key": "server.maxAi",
+      "label": "Maximum AI",
+      "type": "Number",
+      "defaultValue": 30,
+      "minimum": 0,
+      "maximum": 50,
+      "group": "Gameplay",
+      "description": "Global AI limit documented by the Ground Branch dedicated-server guide."
+    },
+    {
+      "key": "server.startMap",
+      "label": "Optional Startup Map/Mission Asset",
+      "type": "CommandLine",
+      "defaultValue": "",
+      "group": "Launch",
+      "description": "Trusted Unreal asset argument. Leave blank to use MapList/Server defaults. Example: /Game/GroundBranch/Maps/Compound/Compound?Mission=/Game/GroundBranch/Mission/Compound/TerroristHunt"
+    },
+    {
+      "key": "network.ip",
+      "label": "Bind IP",
+      "type": "Text",
+      "defaultValue": "0.0.0.0",
+      "group": "Network"
+    },
+    {
+      "key": "network.port",
+      "label": "Game Port",
+      "type": "Port",
+      "defaultValue": 7777,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network"
+    },
+    {
+      "key": "network.queryPort",
+      "label": "Steam Query Port",
+      "type": "Port",
+      "defaultValue": 27015,
+      "required": true,
+      "minimum": 1,
+      "maximum": 65535,
+      "group": "Network"
+    },
+    {
+      "key": "server.additionalArguments",
+      "label": "Additional Arguments",
+      "type": "CommandLine",
+      "defaultValue": "",
+      "group": "Launch"
+    }
+  ],
+  "ports": [
+    {
+      "id": "game",
+      "name": "Game Port",
+      "protocol": "udp",
+      "configField": "network.port",
+      "required": true
+    },
+    {
+      "id": "query",
+      "name": "Steam Query Port",
+      "protocol": "udp",
+      "configField": "network.queryPort",
+      "required": true
+    }
+  ],
+  "backupTargets": [
+    {
+      "key": "server-config",
+      "label": "Server Configuration",
+      "path": "GroundBranch\\ServerConfig",
+      "type": "directory",
+      "required": true
+    },
+    {
+      "key": "saved",
+      "label": "Saved Data and Logs",
+      "path": "GroundBranch\\Saved",
+      "type": "directory"
+    }
+  ],
+  "addons": []
+}
